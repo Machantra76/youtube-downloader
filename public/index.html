@@ -194,46 +194,64 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
     }
 
-    /* 🟢 កាតរូបភាពទំនិញ (Order Photo Card) បន្ថយឱ្យតូចជាងមុន ស្អាតមិនដាច់រូប */
+    /* 🟢 កាតរូបភាពទំនិញ (Order Photo Card) កាត់ និងប្រអប់រូបភាពប៉ុនៗគ្នា ស្មើជួរដូចរូបភាព */
     .order-photo-card {
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      background: #fff;
+      border-radius: 12px;
+      background: #ffffff;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
       height: 100%;
+      width: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .order-photo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
     }
     .order-photo-box {
-      height: 95px;
-      background: #f8fafc;
+      width: 100%;
+      height: 115px;
+      min-height: 115px;
+      max-height: 115px;
+      background: #f1f5f9;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
       border-bottom: 1px solid #e2e8f0;
+      flex-shrink: 0;
     }
     .order-photo-box img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      padding: 3px;
-      background: #f8fafc;
+      object-fit: cover;
+      display: block;
+      background: #f1f5f9;
+    }
+    .order-card-body {
+      padding: 8px;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 96px;
     }
     .order-card-edit-btn {
       position: absolute;
-      top: 4px;
-      right: 4px;
+      top: 6px;
+      right: 6px;
       z-index: 4;
       border-radius: 999px;
-      padding: 1px 6px;
+      padding: 2px 7px;
       font-size: 0.65rem;
       font-weight: 700;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
     }
 
     .stat-card {
@@ -604,7 +622,7 @@
           </div>
         </div>
         <div id="cardsSaveStatusMsg" class="small fw-bold text-success mb-2"></div>
-        <div class="row g-2" id="orderCardsGrid"></div>
+        <div class="row g-3" id="orderCardsGrid"></div>
       </div>
 
       <!-- VIEW 4: DAILY / MONTHLY / YEARLY REVENUE REPORT -->
@@ -2016,17 +2034,17 @@
 
         const imgHtml = o.image_data
           ? `<img src="${o.image_data}" alt="${escapeHtml(o.order_code)}" />`
-          : `<div class="text-muted text-center p-1" style="font-size: 0.7rem;"><i class="fa-solid fa-shirt fs-6 d-block"></i>${escapeHtml(o.category)}</div>`;
+          : `<div class="text-muted text-center p-2" style="font-size: 0.72rem;"><i class="fa-solid fa-shirt fs-5 d-block mb-1"></i><span class="text-truncate d-block">${escapeHtml(o.category)}</span></div>`;
 
         const linesHtml = items.map(it => `
-          <div class="d-flex justify-content-between border-bottom py-0" style="font-size: 0.7rem;">
+          <div class="d-flex justify-content-between border-bottom py-0.5" style="font-size: 0.68rem;">
             <span class="text-truncate" style="max-width: 72%;">${escapeHtml(it.category)} (${Number(it.item_count || 1)})</span>
             <strong>$${Number(it.price || 0).toFixed(2)}</strong>
           </div>
         `).join('');
 
         return `
-          <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex">
             <div class="order-photo-card">
               <div>
                 <div class="order-photo-box">
@@ -2036,31 +2054,35 @@
                     <i class="fa-solid fa-pen" style="font-size: 0.6rem;"></i> Edit
                   </button>
                 </div>
-                <div class="p-1.5" style="padding: 6px;">
-                  <div class="d-flex justify-content-between align-items-center mb-0.5" style="margin-bottom: 2px;">
-                    <span class="fw-bold text-primary" style="font-size: 0.72rem;">${escapeHtml(o.order_code)}</span>
-                    <span class="badge bg-info-subtle text-dark" style="font-size: 0.62rem;">${escapeHtml(o.status)}</span>
+                <div class="order-card-body">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <span class="fw-bold text-primary text-truncate" style="font-size: 0.72rem;">${escapeHtml(o.order_code)}</span>
+                      <span class="badge bg-info-subtle text-dark" style="font-size: 0.6rem;">${escapeHtml(o.status)}</span>
+                    </div>
+                    <div class="fw-bold text-truncate mb-1" style="font-size: 0.72rem;">${escapeHtml(o.customer_name)} (${escapeHtml(o.phone)})</div>
+                    <div class="bg-light rounded px-1.5 py-1 mb-1">${linesHtml}</div>
                   </div>
-                  <div class="fw-bold text-truncate" style="font-size: 0.72rem;">${escapeHtml(o.customer_name)} (${escapeHtml(o.phone)})</div>
-                  <div class="my-1 bg-light rounded px-1 py-0.5">${linesHtml}</div>
-                  <div class="d-flex justify-content-between fw-bold" style="font-size: 0.74rem;">
-                    <span>សរុប:</span>
-                    <span class="text-success">$${Number(o.price).toFixed(2)}</span>
+                  <div>
+                    <div class="d-flex justify-content-between fw-bold" style="font-size: 0.74rem;">
+                      <span>សរុប:</span>
+                      <span class="text-success">$${Number(o.price).toFixed(2)}</span>
+                    </div>
+                    <div class="text-muted text-truncate" style="font-size: 0.63rem;">${escapeHtml(o.created_at_kh || '')}</div>
                   </div>
-                  <div class="text-muted" style="font-size: 0.64rem;">${escapeHtml(o.created_at_kh || '')}</div>
                 </div>
               </div>
-              <div class="p-1 bg-light border-top d-flex gap-1 align-items-center justify-content-between">
-                <select class="form-select form-select-sm py-0 px-1" style="width: auto; font-size: 0.68rem;" onchange="updateOrderStatus(${o.id}, this.value)">
+              <div class="p-1.5 bg-light border-top d-flex gap-1 align-items-center justify-content-between">
+                <select class="form-select form-select-sm py-0 px-1" style="width: auto; max-width: 58%; font-size: 0.66rem;" onchange="updateOrderStatus(${o.id}, this.value)">
                   <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
                   <option value="Washing" ${o.status === 'Washing' ? 'selected' : ''}>Washing</option>
                   <option value="Ready" ${o.status === 'Ready' ? 'selected' : ''}>Ready</option>
                   <option value="Picked Up" ${o.status === 'Picked Up' ? 'selected' : ''}>Picked Up</option>
                 </select>
                 <div class="d-flex gap-1">
-                  <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-1" style="font-size: 0.68rem;" title="Edit" onclick="openEditOrderCardModal(${o.id})"><i class="fa-solid fa-pen"></i></button>
-                  <button type="button" class="btn btn-sm btn-outline-primary py-0 px-1" style="font-size: 0.68rem;" title="Print" onclick="openSavedOrderInvoice(${o.id})"><i class="fa-solid fa-print"></i></button>
-                  <button type="button" class="btn btn-sm btn-outline-danger py-0 px-1" style="font-size: 0.68rem;" title="Delete" onclick="deleteOrder(${o.id})"><i class="fa-solid fa-trash"></i></button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-1" style="font-size: 0.66rem;" title="Edit" onclick="openEditOrderCardModal(${o.id})"><i class="fa-solid fa-pen"></i></button>
+                  <button type="button" class="btn btn-sm btn-outline-primary py-0 px-1" style="font-size: 0.66rem;" title="Print" onclick="openSavedOrderInvoice(${o.id})"><i class="fa-solid fa-print"></i></button>
+                  <button type="button" class="btn btn-sm btn-outline-danger py-0 px-1" style="font-size: 0.66rem;" title="Delete" onclick="deleteOrder(${o.id})"><i class="fa-solid fa-trash"></i></button>
                 </div>
               </div>
             </div>
@@ -2279,3 +2301,4 @@
   </script>
 </body>
 </html>
+```[cite: 6]
