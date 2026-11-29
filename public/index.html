@@ -194,13 +194,13 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
     }
 
-    /* 🟢 កាតរូបភាពទំនិញ (Order Photo Card) ប្រអប់ប៉ុនៗគ្នា មិនដាច់រូប */
+    /* 🟢 កាតរូបភាពទំនិញ (Order Photo Card) ប្រអប់រូបភាពមូលកែងបួនជ្រុងដូចរូបគំរូ */
     .order-photo-card {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
       background: #ffffff;
       overflow: hidden;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
       height: 100%;
       width: 100%;
       display: flex;
@@ -211,27 +211,32 @@
     }
     .order-photo-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+    }
+    .order-photo-outer {
+      padding: 8px 8px 0 8px;
+      position: relative;
+      flex-shrink: 0;
     }
     .order-photo-box {
       width: 100%;
-      height: 115px;
-      min-height: 115px;
-      max-height: 115px;
+      height: 112px;
+      min-height: 112px;
+      max-height: 112px;
       background: #f8fafc;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
-      border-bottom: 1px solid #e2e8f0;
-      flex-shrink: 0;
+      border: 1px solid #eef2f6;
     }
     .order-photo-box img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      padding: 4px;
+      object-fit: cover;
+      border-radius: 12px;
       display: block;
       background: #f8fafc;
     }
@@ -245,8 +250,8 @@
     }
     .order-card-edit-btn {
       position: absolute;
-      top: 6px;
-      right: 6px;
+      top: 14px;
+      right: 14px;
       z-index: 4;
       border-radius: 999px;
       padding: 2px 7px;
@@ -880,7 +885,7 @@
             <input type="text" id="editOrderNotes" class="form-control form-control-sm" />
           </div>
           <div class="text-center border rounded-3 p-2 bg-light mb-3">
-            <img id="editOrderCardImagePreview" src="" alt="Preview" style="max-height: 130px; max-width: 100%; border-radius: 8px; object-fit: contain;" />
+            <img id="editOrderCardImagePreview" src="" alt="Preview" style="max-height: 130px; max-width: 100%; border-radius: 12px; object-fit: cover;" />
           </div>
           <div class="d-flex justify-content-end gap-2">
             <button type="button" class="btn btn-secondary btn-sm fw-bold" data-bs-dismiss="modal">បោះបង់</button>
@@ -2048,8 +2053,10 @@
           <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex">
             <div class="order-photo-card">
               <div>
-                <div class="order-photo-box">
-                  ${imgHtml}
+                <div class="order-photo-outer">
+                  <div class="order-photo-box">
+                    ${imgHtml}
+                  </div>
                   <button type="button" class="btn btn-light btn-sm order-card-edit-btn border text-primary"
                     title="កែប្រែកាត" onclick="event.stopPropagation(); openEditOrderCardModal(${o.id})">
                     <i class="fa-solid fa-pen" style="font-size: 0.6rem;"></i> Edit
