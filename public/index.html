@@ -194,7 +194,7 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
     }
 
-    /* 🟢 កាតរូបភាពទំនិញ (Order Photo Card) កាត់ និងប្រអប់រូបភាពប៉ុនៗគ្នា ស្មើជួរដូចរូបភាព */
+    /* 🟢 កាតរូបភាពទំនិញ (Order Photo Card) ប្រអប់ប៉ុនៗគ្នា មិនដាច់រូប */
     .order-photo-card {
       border: 1px solid #e2e8f0;
       border-radius: 12px;
@@ -218,7 +218,7 @@
       height: 115px;
       min-height: 115px;
       max-height: 115px;
-      background: #f1f5f9;
+      background: #f8fafc;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -230,9 +230,10 @@
     .order-photo-box img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 4px;
       display: block;
-      background: #f1f5f9;
+      background: #f8fafc;
     }
     .order-card-body {
       padding: 8px;
@@ -2301,4 +2302,3 @@
   </script>
 </body>
 </html>
-```[cite: 6]
